@@ -1,3 +1,10 @@
+# 截图
+<img width="1920" height="1080" alt="Capturer_2026-11-28_171400_771" src="https://github.com/user-attachments/assets/7a3f42dc-c5d8-41f9-9e30-ddb111d0edbc" />
+<img width="1920" height="1080" alt="Capturer_2026-11-28_171538_488" src="https://github.com/user-attachments/assets/ffa4c050-3674-4c03-9551-d4c9ce6cc3dd" />
+<img width="1920" height="1080" alt="Capturer_2026-11-28_171756_568" src="https://github.com/user-attachments/assets/f4de6342-b79e-4bb1-9a09-be27c1f6d17e" />
+
+
+
 # Simple Denser Peds (SDP)
 
 GTA: San Andreas（1.0 US）的路人数量 / 生成距离调整插件。
