@@ -181,6 +181,28 @@ PedDrawDist      = 300   ; ← 不放开的话人存在但你看不见
 3. 半径很大时抬高 `NodeCacheMaxNodes`（否则缓存被截断，某个方向可能一直没人生成）；
 4. **MixSets 的五项距离必须同时放开**：`PedSpawnOnScr`、`PedSpawnOffScr`、`PedDespawnOnScr`、`PedDespawnOffScr`、`PedDrawDist`。
 
+### 和原版路人共存（很重要）
+
+插件补出来的路人和原版路人**共用同一本人口账本**（`ms_nTotalPeds`）。原版生成器每次要刷人前都会判断：
+
+```
+if (ms_nTotalPeds >= CPopulation::MaxNumberOfPedsInUse)  → 不刷
+```
+
+所以当插件把街上堆到 150–200 人时，这个计数器早就超过了默认的 25（或你设的旧值），**原版就会认为"这地方已经满了"，它自己的路人——包括成群的帮派、警察、毒贩——全都不再生成**。现象就是：街上人很多，但全是插件刷的，原版那批"有完整行为"的人反而变少了。
+
+解决办法是把"上限"和"原版目标"一起抬高，给原版留出余量：
+
+| 在哪里改 | 键 | 建议值 | 作用 |
+|---|---|---|---|
+| 本插件 `[Advanced]` | `MaxPedsInUse` | `400`（≥ 你的 `TargetMax` + 100） | 直接写 `CPopulation::MaxNumberOfPedsInUse`，抬高总上限 |
+| MixSets | `PedPopulationMult` | `20`–`30` | 抬高 popcycle 目标，原版才"想要"刷更多人 |
+| MixSets | `PedLimit` | `400`（与上面同值） | 等价于同一个变量；**它和本插件的 `MaxPedsInUse` 写的是同一处内存**，两边设成一样的值即可 |
+
+举例：`TargetMax=200` 时，设 `MaxPedsInUse=400`、`PedPopulationMult=25`、`PedLimit=400`，原版就会在你补的 200 人之上继续刷它自己的那部分（帮派成群、警察巡逻都回来了）。
+
+> 反过来，如果你**只想看插件刷的人**、不在意原版行为，就把 `MaxPedsInUse` 留在 0（不碰），原版自然会被挤掉。
+
 ### 常见失败现象对照
 
 | 现象 | 原因 |
@@ -191,6 +213,7 @@ PedDrawDist      = 300   ; ← 不放开的话人存在但你看不见
 | 人数涨得慢 | `PerSecond` 太低，或目标太高 |
 | 远处某个方向完全没人 | `NodeCacheMaxNodes` 截断，抬高它 |
 | 卡在 20 上下不动 | 池子满了，或 `MaxPedsInUse` 太小 |
+| 街上人很多，但原版帮派/警察不刷了 | 插件的人占满了人口账本；抬高 `MaxPedsInUse` + MixSets 的 `PedPopulationMult`/`PedLimit`（见"和原版路人共存"） |
 | 开了 `[Gangs] Enable=1` 后原版成群帮派不刷了 | 我们的帮派 ped 占用了原版帮派配额；把 `KeepVanillaGangQuota` 设为 1 |
 | 我们造的帮派路人不会挑衅 / 不扎堆 | 手工创建缺少原版帮派初始化；把 `[Gangs] Enable` 设为 0，让原版自己刷 |
 
