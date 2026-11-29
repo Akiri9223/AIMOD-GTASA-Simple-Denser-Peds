@@ -318,3 +318,9 @@ disasm.txt              126 MB 的反汇编导出，超过 GitHub 100 MB 单文�
 
 > `Plugin_d.lib`、`plugin-sdk` 不要放进仓库，在 README 里写依赖即可。
 > 如果要发布编译好的插件，用 GitHub Releases 附上 `SimpleDenserPeds.asi` + 一份示例 `SimpleDenserPeds.ini`。
+
+# To Do:
+
+1:让帮派路人有帮派行为
+
+2:添加情侣路人牵手行为
